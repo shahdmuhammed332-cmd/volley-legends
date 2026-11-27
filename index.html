@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Volley Legends 2.5D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- الشاشة الرئيسية -->
+    <div id="main-menu" class="screen active">
+        <div class="glass-panel main-card">
+            <div class="coins-badge">💎 نقاط التطوير: <span id="coins-count">0</span></div>
+            <h1 class="game-title">VOLLEY <span>LEGENDS</span> 2.5D</h1>
+            <p class="subtitle">بطولة النخبة للكرة الطائرة</p>
+            
+            <div class="menu-buttons">
+                <button class="btn-modern primary" onclick="openTeamSelect('tournament')">🏆 وضع البطولة</button>
+                <button class="btn-modern secondary" onclick="openTeamSelect('friendly')">⚔️ مباراة ودية</button>
+                <button class="btn-modern accent" onclick="openUpgrades()">⚡ تطوير المهارات</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة تطوير المهارات -->
+    <div id="upgrade-screen" class="screen">
+        <div class="top-bar">
+            <button class="btn-back" onclick="goHome()">🔙 رجوع</button>
+            <h2>تطوير مهارات فريقك</h2>
+            <div class="coins-badge">💎 <span id="upgrade-coins">0</span></div>
+        </div>
+
+        <div class="upgrades-grid">
+            <div class="upgrade-card">
+                <h3>🔥 قوة الضربة الساحقة</h3>
+                <p>المستوى: <span id="lvl-power">1</span> / 5</p>
+                <button class="btn-modern primary" onclick="buyUpgrade('power')">تطوير (100 💎)</button>
+            </div>
+            <div class="upgrade-card">
+                <h3>🦘 ارتفاع القفز</h3>
+                <p>المستوى: <span id="lvl-jump">1</span> / 5</p>
+                <button class="btn-modern primary" onclick="buyUpgrade('jump')">تطوير (100 💎)</button>
+            </div>
+            <div class="upgrade-card">
+                <h3>🛡️ سرعة الحركة والدفاع</h3>
+                <p>المستوى: <span id="lvl-speed">1</span> / 5</p>
+                <button class="btn-modern primary" onclick="buyUpgrade('speed')">تطوير (100 💎)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة اختيار الفرق -->
+    <div id="team-select-screen" class="screen">
+        <div class="top-bar">
+            <button class="btn-back" onclick="goHome()">🔙 رجوع</button>
+            <h2 id="select-title">اختر فريقك المفضل</h2>
+            <div style="width: 70px;"></div>
+        </div>
+
+        <div class="teams-grid" id="teams-container"></div>
+
+        <div class="bottom-action">
+            <button id="confirm-team-btn" class="btn-modern primary hidden" onclick="confirmSelection()">تأكيد والانطلاق 🚀</button>
+        </div>
+    </div>
+
+    <!-- شاشة اللعب -->
+    <div id="game-screen" class="screen" style="padding:0; background:none; backdrop-filter:none;">
+        <div class="hud-top">
+            <div class="score-box player-score">
+                <span id="hud-player-name">فريقك</span>
+                <strong id="score-player">0</strong>
+            </div>
+            <div class="hud-center">
+                <span id="match-stage-label">مباراة ودية</span>
+                <button class="btn-pause" onclick="exitMatch()">⏸️ خروج</button>
+            </div>
+            <div class="score-box enemy-score">
+                <strong id="score-enemy">0</strong>
+                <span id="hud-enemy-name">الخصم</span>
+            </div>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- شاشة نهاية المباراة -->
+        <div id="result-modal" class="modal-overlay hidden">
+            <div class="glass-panel result-card">
+                <h2 id="result-title">فوز ساحق! 🏆</h2>
+                <p id="result-desc">لقد فزت بالمباراة وحصلت على 100 نقطة تطوير!</p>
+                <div class="menu-buttons" style="margin-top: 15px;">
+                    <button id="next-match-btn" class="btn-modern primary" onclick="handleNextStep()">المباراة التالية ⏭️</button>
+                    <button class="btn-modern secondary" onclick="exitMatch()">القائمة الرئيسية 🏠</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- أزرار التحكم -->
+        <div class="controls-overlay">
+            <div class="d-pad">
+                <button class="ctrl-btn" id="btn-left">◀</button>
+                <div class="d-pad-vertical">
+                    <button class="ctrl-btn" id="btn-up">▲</button>
+                    <button class="ctrl-btn" id="btn-down">▼</button>
+                </div>
+                <button class="ctrl-btn" id="btn-right">▶</button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="act-btn receive" id="btn-receive">استقبال / رفع</button>
+                <button class="act-btn jump" id="btn-jump">قفز</button>
+                <button class="act-btn spike" id="btn-spike">ضرب / صد</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="ui.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
